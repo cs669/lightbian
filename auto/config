@@ -13,7 +13,7 @@ esac
 
 # Kernel hardening flags used on the live system. The installed system gets
 # the same ones from /etc/default/grub.d/90-lightbian-hardening.cfg.
-HARDEN="slab_nomerge init_on_alloc=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none"
+HARDEN="slab_nomerge init_on_alloc=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity"
 
 lb config noauto \
   --distribution trixie \

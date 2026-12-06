@@ -6,10 +6,5 @@ systemd-sysv
 sudo
 locales
 ca-certificates
-curl
-gnupg
 less
 nano
-htop
-bash-completion
-fwupd

@@ -1,10 +1,14 @@
 #!/bin/sh
 set -e
+# The only things that run at boot: firewall, AppArmor, NetworkManager, iwd.
 systemctl enable nftables.service
 systemctl enable apparmor.service
 systemctl enable iwd.service
 systemctl enable unattended-upgrades.service
-# No SSH server ships, so there's nothing listening for remote logins.
-# The VPN daemons are installed but you pick which one to turn on.
+# Tailscale is installed but stays off until you start it.
 systemctl disable tailscaled.service 2>/dev/null || true
-systemctl disable mullvad-daemon.service 2>/dev/null || true
+# Nothing here should ever need these.
+for u in wpa_supplicant.service ModemManager.service avahi-daemon.service \
+         bluetooth.service cups.service rpcbind.service; do
+  systemctl mask "$u" 2>/dev/null || true
+done

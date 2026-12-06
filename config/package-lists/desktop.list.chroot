@@ -1,36 +1,20 @@
-# Light Xfce desktop, so any browser task works
-xserver-xorg
-lightdm
-lightdm-gtk-greeter
-xfce4
-xfce4-terminal
-xfce4-pulseaudio-plugin
-xfce4-power-manager
-xfce4-notifyd
-xfce4-screenshooter
-thunar-volman
-mousepad
-ristretto
+# Bare X session. No login manager: you get logged in on tty1 and X starts.
+xserver-xorg-core
+xserver-xorg-input-libinput
+xinit
+x11-xserver-utils
+openbox
+tint2
+xterm
 lxpolkit
-dbus-x11
-gvfs
-gvfs-backends
-udisks2
-xdg-desktop-portal
-xdg-desktop-portal-gtk
-adwaita-icon-theme
-fonts-noto-core
-fonts-noto-color-emoji
+fonts-dejavu-core
 
-# Network and Wi-Fi
+# Network and Wi-Fi. iwd only, no wpa_supplicant.
 network-manager
 network-manager-gnome
 iwd
 wireless-regdb
 
-# Sound and Bluetooth
+# Sound, so the browser can play audio
 pipewire-audio
 wireplumber
-pavucontrol
-bluez
-blueman

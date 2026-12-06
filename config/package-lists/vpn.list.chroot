@@ -1,8 +1,5 @@
+# Tailscale for your Headscale server. Off until you turn it on.
 tailscale
-mullvad-vpn
+# Mullvad and Proton both hand out WireGuard config files, and NetworkManager
+# speaks WireGuard on its own, so neither company's app or daemon is needed.
 wireguard-tools
-# Proton's Linux app is only built for x86_64. On ARM, use Proton's
-# WireGuard config files with NetworkManager instead.
-#if ARCHITECTURES amd64
-proton-vpn-gnome-desktop
-#endif

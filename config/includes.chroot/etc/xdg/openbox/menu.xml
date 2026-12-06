@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Right-click the desktop for this menu -->
+<openbox_menu xmlns="http://openbox.org/3.4/menu">
+  <menu id="root-menu" label="Lightbian">
+    <item label="Browser"><action name="Execute"><command>chromium</command></action></item>
+    <item label="Terminal"><action name="Execute"><command>xterm</command></action></item>
+    <item label="Network"><action name="Execute"><command>nm-connection-editor</command></action></item>
+    <item label="Install to disk"><action name="Execute"><command>install-debian</command></action></item>
+    <separator />
+    <item label="Log out"><action name="Exit"><prompt>yes</prompt></action></item>
+    <item label="Power off"><action name="Execute"><command>systemctl poweroff</command></action></item>
+  </menu>
+</openbox_menu>
