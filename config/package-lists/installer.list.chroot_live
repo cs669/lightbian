@@ -5,3 +5,6 @@ pkexec
 # Word list the installer's password check needs. Without it every
 # password fails with "error loading dictionary".
 cracklib-runtime
+# Tools the installer uses to format the disk. dosfstools makes the FAT32
+# EFI partition. ext4 tools are already in the base system.
+dosfstools
