@@ -31,7 +31,12 @@ cp -a "$ROOT/auto" "$ROOT/config" "$WORK/"
 cd "$WORK"
 lb clean
 ARCH="$ARCH" lb config
-lb build
+if ! lb build || ! ls ./*.iso >/dev/null 2>&1; then
+  echo
+  echo "BUILD FAILED. No ISO was made. Look for lines starting with E: in"
+  echo "  $WORK/build.log"
+  exit 1
+fi
 
 mv -f ./*.iso "$ROOT/out/"
 echo "Done. ISO is in $ROOT/out/"

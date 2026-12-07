@@ -1,6 +1,6 @@
 # Lightbian
 
-A bare minimum Debian 13 system for casting from a laptop or mini PC.  One browser, one way to cast, a locked down firewall, and almost nothing running in the background.  If something turns out to be needed, add it later.
+A bare minimum Debian 13 system for casting from a laptop or mini PC.  One browser, one way to cast (Chromium's Cast button), a locked down firewall, and almost nothing running in the background.  If something turns out to be needed, add it later.
 
 It boots from a USB stick and copies itself into RAM when there's enough memory, so you can pull the stick.  There's also an installer that puts it on the drive with full disk encryption.
 
@@ -26,7 +26,7 @@ There's no login screen, no Bluetooth, no Avahi, no printing, no SSH server, no 
 |---|---|
 | Desktop | Openbox and tint2. Right-click the desktop for the menu. |
 | Browser | Chromium only, since it can cast a tab or the whole screen to a Chromecast |
-| Casting | Chromium's Cast button, plus `catt` for sending a video link or file at full quality |
+| Casting | Chromium's Cast button, for a tab, a video, or the whole screen |
 | VPN | Tailscale for your Headscale server (off until you start it). Mullvad and Proton through their WireGuard configs in NetworkManager. |
 | Encryption | LUKS2 with argon2id on install, encrypted swap file |
 | Hardening | Firewall that blocks everything incoming except Chromecast discovery on your home network and Tailscale, AppArmor, kernel hardening flags, `lockdown=integrity`, `debugfs=off`, no core dumps |
@@ -56,8 +56,6 @@ Build arm64 on an ARM machine if you can.  On x86 it works but needs `qemu-user-
 
 **Casting a tab or screen.**  Open Chromium, click the three dot menu, then **Cast**.
 
-**Casting a video at full quality.**  `catt cast "https://youtube.com/watch?v=..."` or `catt cast movie.mp4`.
-
 **RAM copy.**  It copies itself to RAM if that still leaves 2 GiB free.  Otherwise it runs from the stick.  Press `e` at the boot menu and delete `toram` to skip it once.
 
 **Installing.**  Right-click the desktop, **Install to disk**, and tick **Encrypt system**.  You'll get a plain 1 GiB `/boot` (GRUB can't unlock argon2id) and everything else is LUKS2.
@@ -86,6 +84,7 @@ It shows up in the network tray icon after that.  Turn on local network access i
 | Miracast | `gnome-network-displays wpasupplicant`, and remove `10-iwd.conf` |
 | AirPlay to this box | `uxplay avahi-daemon`, and open its ports in the firewall |
 | Local video player | `mpv` |
+| `catt` (cast a URL or file from the terminal) | Not in Debian. `sudo apt install pipx` then `pipx install catt` |
 | Bluetooth | `bluez blueman`, and delete the Bluetooth lines in the blacklist |
 | Mullvad or Proton app | Their apt repos, see git history |
 

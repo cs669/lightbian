@@ -33,4 +33,5 @@ lb config noauto \
   --image-name "${NAME}-${ARCH}" \
   --bootappend-live "boot=live components toram quiet splash hostname=${NAME} username=media ${HARDEN}" \
   --cache true \
+  --debootstrap-options "--include=ca-certificates" \
   "${@}"

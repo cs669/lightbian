@@ -1,9 +1,6 @@
 # One browser. Chromium can cast a tab or your whole screen to a Chromecast.
 chromium
 
-# Sends a video URL or a local file to a Chromecast at full quality
-catt
-
 # Hardware video decoding libraries (no daemons)
 mesa-va-drivers
 #if ARCHITECTURES amd64
