@@ -24,7 +24,7 @@ There's no login screen, no Bluetooth, no Avahi, no printing, no SSH server, no 
 
 | Area | What you get |
 |---|---|
-| Desktop | Openbox and tint2. Right-click the desktop for the menu. |
+| Desktop | Openbox and tint2. Left or right click the desktop for the menu. Display has screen resolution and text size. |
 | Browser | Chromium only, since it can cast a tab or the whole screen to a Chromecast |
 | Casting | Chromium's Cast button, for a tab, a video, or the whole screen |
 | VPN | Tailscale for your Headscale server (off until you start it). Mullvad and Proton through their WireGuard configs in NetworkManager. |

@@ -3,6 +3,7 @@ xserver-xorg-core
 xserver-xorg-input-libinput
 xinit
 x11-xserver-utils
+arandr
 openbox
 tint2
 xterm

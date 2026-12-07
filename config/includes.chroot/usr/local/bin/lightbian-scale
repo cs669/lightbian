@@ -1,0 +1,17 @@
+#!/bin/sh
+# Makes text and the desktop bigger or smaller. Usage: lightbian-scale 96|120|144|192
+# 96 is normal, 144 is 1.5x, 192 is 2x. Saved in ~/.Xresources so it sticks.
+set -e
+DPI="${1:-96}"
+CUR="$(xrdb -query 2>/dev/null | awk '/^Xft.dpi:/{print $2}')"
+F="$HOME/.Xresources"
+touch "$F"
+sed -i '/^Xft.dpi:/d;/^Xcursor.size:/d' "$F"
+echo "Xft.dpi: $DPI" >> "$F"
+echo "Xcursor.size: $((DPI / 4))" >> "$F"
+xrdb -merge "$F"
+openbox --reconfigure
+pkill -x tint2 || true
+tint2 >/dev/null 2>&1 &
+[ "$CUR" != "$DPI" ] && xmessage -center "Text size changed. Restart Chromium to see it there too." &
+exit 0

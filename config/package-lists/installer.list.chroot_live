@@ -2,3 +2,6 @@ calamares
 calamares-settings-debian
 # The installer's launcher uses pkexec to ask for your password
 pkexec
+# Word list the installer's password check needs. Without it every
+# password fails with "error loading dictionary".
+cracklib-runtime
