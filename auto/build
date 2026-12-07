@@ -1,8 +1,7 @@
 #!/bin/sh
 # Log everything to build.log but still pass lb build's real exit code back,
 # so a failed build stops build.sh instead of looking like it finished.
-set -e
 rc_file="$(mktemp)"
 { lb build noauto "${@}" 2>&1; echo $? > "$rc_file"; } | tee build.log
 rc="$(cat "$rc_file")"; rm -f "$rc_file"
-exit "$rc"
+exit "${rc:-1}"

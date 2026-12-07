@@ -96,7 +96,7 @@ build.sh                     builds one arch in build/<arch>/
 scripts/fetch-keys.sh        downloads the Tailscale signing key
 config/package-lists/        what gets installed
 config/archives/             Tailscale apt repo
-config/hooks/normal/         RAM headroom patch, service setup
+config/hooks/normal/         RAM headroom patch, Tailscale install, service setup
 config/includes.chroot/      firewall, sysctl, module blacklist, Openbox, NetworkManager, installer
 ```
 

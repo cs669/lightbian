@@ -1,5 +1,5 @@
 build/
 out/
 *.iso
-config/includes.chroot_before_packages/usr/share/keyrings/*
-!config/includes.chroot_before_packages/usr/share/keyrings/.keep
+config/includes.chroot/usr/share/keyrings/*
+!config/includes.chroot/usr/share/keyrings/.keep

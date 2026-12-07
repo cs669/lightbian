@@ -1,0 +1,16 @@
+#!/bin/sh
+# Installs Tailscale. It's done here instead of in a package list because
+# live-build reads its apt repos before our keyring file is in place.
+# config/archives/tailscale.list.binary puts the repo back at the end of the
+# build so updates keep working on the finished system.
+set -e
+K=/usr/share/keyrings/tailscale-archive-keyring.gpg
+if [ ! -s "$K" ]; then
+  echo "Tailscale key missing. Run scripts/fetch-keys.sh first." >&2
+  exit 1
+fi
+L=/etc/apt/sources.list.d/lightbian-tailscale.list
+echo "deb [signed-by=$K] https://pkgs.tailscale.com/stable/debian trixie main" > "$L"
+apt-get update
+apt-get install -y --no-install-recommends tailscale
+rm -f "$L"

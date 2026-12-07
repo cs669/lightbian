@@ -4,7 +4,7 @@
 # fingerprints against each vendor's website the first time you build.
 set -euo pipefail
 
-DEST="$(cd "$(dirname "$0")/.." && pwd)/config/includes.chroot_before_packages/usr/share/keyrings"
+DEST="$(cd "$(dirname "$0")/.." && pwd)/config/includes.chroot/usr/share/keyrings"
 mkdir -p "$DEST"
 
 fetch() {

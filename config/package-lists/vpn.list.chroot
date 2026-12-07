@@ -1,5 +1,3 @@
-# Tailscale for your Headscale server. Off until you turn it on.
-tailscale
 # Mullvad and Proton both hand out WireGuard config files, and NetworkManager
 # speaks WireGuard on its own, so neither company's app or daemon is needed.
 wireguard-tools
