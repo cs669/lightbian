@@ -10,8 +10,7 @@ sed -i '/^Xft.dpi:/d;/^Xcursor.size:/d' "$F"
 echo "Xft.dpi: $DPI" >> "$F"
 echo "Xcursor.size: $((DPI / 4))" >> "$F"
 xrdb -merge "$F"
-openbox --reconfigure
-pkill -x tint2 || true
-tint2 >/dev/null 2>&1 &
+# Restart IceWM in place so the taskbar and menus pick up the new size.
+icesh restart || true
 [ "$CUR" != "$DPI" ] && xmessage -center "Text size changed. Restart Chromium to see it there too." &
 exit 0

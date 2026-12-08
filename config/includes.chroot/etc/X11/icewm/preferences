@@ -1,0 +1,30 @@
+# Lightbian IceWM settings. Anything not listed uses IceWM's default.
+# See /usr/share/icewm/preferences for every option.
+
+# Left click the desktop for the app menu, right click for open windows.
+DesktopMenuButton=1
+DesktopWinMenuButton=3
+DesktopWinListButton=0
+
+# Keep the start menu to our own list (no auto-generated program list,
+# themes, focus modes or help pages).
+ShowProgramsMenu=0
+ShowThemesMenu=0
+ShowFocusModeMenu=0
+ShowSettingsMenu=0
+ShowHelp=0
+ShowAbout=0
+ShowRun=0
+
+# Taskbar: no CPU, memory, network or mail monitors polling in the
+# background. Battery shows on laptops.
+TaskBarShowCPUStatus=0
+TaskBarShowMEMStatus=0
+TaskBarShowNetStatus=0
+TaskBarShowMailboxStatus=0
+TaskBarShowAPMStatus=1
+TaskBarShowWorkspaces=0
+WorkspaceNames=" 1 "
+
+ShutdownCommand="systemctl poweroff"
+RebootCommand="systemctl reboot"

@@ -1,11 +1,10 @@
-# Bare X session. No login manager: you get logged in on tty1 and X starts.
+# Bare X session with IceWM. No login manager: you get logged in on tty1 and X starts.
 xserver-xorg-core
 xserver-xorg-input-libinput
 xinit
 x11-xserver-utils
 arandr
-openbox
-tint2
+icewm
 xterm
 lxpolkit
 fonts-dejavu-core

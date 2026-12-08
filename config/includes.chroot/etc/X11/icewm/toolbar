@@ -1,0 +1,3 @@
+# Quick launch buttons on the taskbar
+prog "Chromium" chromium chromium
+prog "Terminal" utilities-terminal xterm
