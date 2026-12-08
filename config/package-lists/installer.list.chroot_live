@@ -8,3 +8,8 @@ cracklib-runtime
 # Tools the installer uses to format the disk. dosfstools makes the FAT32
 # EFI partition. ext4 tools are already in the base system.
 dosfstools
+# The installer opens the live system's squashfs image and copies it to the
+# disk with rsync. hwclock (util-linux-extra) sets the clock on the new install.
+squashfs-tools
+rsync
+util-linux-extra
