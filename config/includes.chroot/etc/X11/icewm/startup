@@ -1,4 +1,0 @@
-#!/bin/sh
-# Runs once when the IceWM session starts.
-nm-applet &
-lxpolkit &

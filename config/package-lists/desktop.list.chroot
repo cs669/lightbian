@@ -1,12 +1,18 @@
-# Bare X session with IceWM. No login manager: you get logged in on tty1 and X starts.
+# LXQt desktop, core pieces only (recommends are off, so the extra apps
+# lxqt-core suggests don't come along). No login manager: you get logged in
+# on tty1 and X starts.
 xserver-xorg-core
 xserver-xorg-input-libinput
 xinit
 x11-xserver-utils
-arandr
-icewm
-xterm
-lxpolkit
+lxqt-core
+lxqt-powermanagement
+lxqt-menu-data
+# LXQt draws the panel, menu and settings. Openbox only draws window borders
+# underneath, it's the window manager LXQt is set up to use.
+openbox
+breeze-icon-theme
+pavucontrol-qt
 fonts-dejavu-core
 
 # Network and Wi-Fi. iwd only, no wpa_supplicant.

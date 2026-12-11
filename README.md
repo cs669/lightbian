@@ -16,7 +16,7 @@ At boot, only these start:
 | apt timers | Daily security updates |
 | systemd basics | journald, udev, logind, timesyncd (clock has to be right for HTTPS) |
 
-After you log in: IceWM and its taskbar, the network tray icon, PipeWire for sound, and a polkit agent so the installer can ask for your password.
+After you log in: the LXQt panel, desktop, notification, power and shortcut daemons, the network tray icon, PipeWire for sound, and a polkit agent so the installer can ask for your password.
 
 There's no login screen, no Bluetooth, no Avahi, no printing, no SSH server, no file indexer, and no VPN daemon running unless you start one.
 
@@ -24,7 +24,7 @@ There's no login screen, no Bluetooth, no Avahi, no printing, no SSH server, no 
 
 | Area | What you get |
 |---|---|
-| Desktop | IceWM with its own taskbar. Left click the desktop (or the start button) for the app menu, right click for open windows. Display has screen resolution and text size. |
+| Desktop | LXQt with its panel and start menu. Screen resolution is in LXQt Settings > Monitor, scaling in LXQt Settings > Session Settings. |
 | Browser | Chromium only, since it can cast a tab or the whole screen to a Chromecast |
 | Casting | Chromium's Cast button, for a tab, a video, or the whole screen |
 | VPN | Tailscale for your Headscale server (off until you start it). Mullvad and Proton through their WireGuard configs in NetworkManager. |
@@ -58,7 +58,7 @@ Build arm64 on an ARM machine if you can.  On x86 it works but needs `qemu-user-
 
 **RAM copy.**  It copies itself to RAM if that still leaves 2 GiB free.  Otherwise it runs from the stick.  Press `e` at the boot menu and delete `toram` to skip it once.
 
-**Installing.**  Left click the desktop, **Install to disk**, and tick **Encrypt system**.  You'll get a plain 1 GiB `/boot` (GRUB can't unlock argon2id) and everything else is LUKS2.
+**Installing.**  Open the start menu, **Install Debian** (under System Tools), and tick **Encrypt system**.  You'll get a plain 1 GiB `/boot` (GRUB can't unlock argon2id) and everything else is LUKS2.
 
 **Tailscale with Headscale.**
 
@@ -75,7 +75,7 @@ nmcli connection import type wireguard file mullvad-us1.conf
 
 It shows up in the network tray icon after that.  Turn on local network access in the config (Mullvad's site has a checkbox for it) or casting stops while the VPN is up.
 
-**Volume.**  Volume keys aren't wired up yet.  Use `wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+` in a terminal.
+**Volume.**  Use the speaker icon on the panel.  Volume keys work too.
 
 ## Easy things to add back later
 
@@ -96,7 +96,7 @@ build.sh                     builds one arch in build/<arch>/
 scripts/fetch-keys.sh        downloads the Tailscale signing key
 config/package-lists/        what gets installed
 config/hooks/normal/         RAM headroom patch, Tailscale install, service setup
-config/includes.chroot/      firewall, sysctl, module blacklist, IceWM, NetworkManager, installer
+config/includes.chroot/      firewall, sysctl, module blacklist, LXQt, NetworkManager, installer
 ```
 
 ## Not tested yet
